@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Task</title>
+    <link rel="stylesheet" href="parking2_oops.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Parking System <span><a href="index.html">Logout</a></span></h1>
+        
+    </header>
+    
+    <section class="main_buttons">
+        <div>
+            <button id="fourwbutton">Entry 4 Wheeler</button>
+        </div>
+
+        <div class="v2wheeler">
+            <button id="twowbutton">Entry 2 Wheeler</button>
+        </div>
+
+        <div>
+            <button id="parkingbutton">Parking Summary</button>
+        </div>
+    </section>
+    
+    <section>
+        <div id="parkingfullmsg"></div>
+    </section>
+
+    <section class="form" id="formid">
+        <form id="formsubmit">
+            <label>Name :</label>
+            <input type="text" id="name" placeholder="Enter your name"><br>
+
+            <label>Vehicle No. :</label>
+            <input type="text" id="vehicle_no" placeholder="Enter your vehicle no."><br>
+
+            <button type="submit" >Submit</button>
+        </form>
+    </section>
+
+    <section class="parkingdisplay">
+        <div class="fourwheelpark">
+            <h2>Four Wheeler</h2>
+            <div id="slot1"></div>
+            <div id="slot2"></div>
+            <div id="slot3"></div>
+        </div>
+
+        <div class="twowheelpark">
+            <h2>Two Wheeler</h2>
+            <div id="bikeslot1"></div>
+            <div id="bikeslot2"></div>
+            <div id="bikeslot3"></div>
+        </div>
+    </section>
+
+    <section class="parkingsummary" id="ps">
+        <h2>Parking Summary</h2>
+        <div class="tableformat">
+            <div class="firstrow">
+                <span>Name</span>
+                <span>Vehicle No</span>
+                <span>4W count</span>
+                <span>4W Fee</span>
+                <span>2W count</span>
+                <span>2W Fee</span>
+            </div>
+        </div>
+    </section>
+
+<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+
+<script>
+
+    class Parkingsystem {
+        constructor() {
+            this.veh_type = "";
+        }
+
+        selectType(val) {
+            var msg = $("#parkingfullmsg");
+
+            if (val === "four" && this.four_wheel_count >= 3) {
+                $("#parkingfullmsg").text("There is no parking.. please wait for some time") ;
+                msg.show();
+                setTimeout(function () {
+                    msg.hide();    
+                },3000);
+                return;
+            }
+
+            if (val === "two" && this.two_wheel_count >= 3) {
+                $("#parkingfullmsg").text("There is no parking.. please wait for some time") ;
+                msg.show();
+                setTimeout(function () {
+                    msg.hide();
+                },3000); 
+                return;
+            }
+
+            this.veh_type = val;
+            $("#formid").show();
+        }
+
+        submitform() {
+
+            $("#formid").hide();
+            var name_value = $("#name").val();
+            var vehicle_value = $("#vehicle_no").val();
+
+            let fourCount = 0;
+            let fourPrice = 0;
+            let twoCount = 0;
+            let twoPrice = 0;
+
+
+            if (this.veh_type === "four") {
+                let slots = ["slot1", "slot2", "slot3"];
+                for (let id of slots) {
+                    let slot = document.getElementById(id);
+                    if (slot.style.backgroundColor !== "red") {
+                        slot.innerHTML = name_value + "<br>" + vehicle_value;
+                        slot.style.backgroundColor = "red";
+
+                        this.four_wheel_count++;
+                        this.four_wheel_price += 40;
+
+                        fourCount = 1;
+                        fourPrice = 40;
+                        break;
+                    }
+                }
+            }
+
+            if (this.veh_type === "two") {
+                let slots = ["bikeslot1", "bikeslot2", "bikeslot3"];
+                for (let id of slots) {
+                    let slot = document.getElementById(id);
+                    if (slot.style.backgroundColor !== "red") {
+                        slot.innerHTML = name_value + "<br>" + vehicle_value;
+                        slot.style.backgroundColor = "red";
+
+                        this.two_wheel_count++;
+                        this.two_wheel_price += 20;
+
+                        twoCount = 1;
+                        twoPrice = 20;
+                        break;
+                    }
+                }
+            }
+            let eachrow = "<div class='row1'>" +
+                    "<span>" + name_value + "</span>" +
+                    "<span>" + vehicle_value + "</span>" +
+                    "<span>" + fourCount + "</span>" +
+                    "<span>" + fourPrice + "</span>" +
+                    "<span>" + twoCount + "</span>" +
+                    "<span>" + twoPrice + "</span>" +
+                "</div>";
+                
+            $(".tableformat").append(eachrow);
+
+            return false;
+        }
+
+        parkingsumm() {
+            $("#ps").show();
+        }
+    }
+    
+
+    var p = new Parkingsystem();
+
+    $("#fourwbutton").on("click", function () {
+        p.selectType('four');
+    });
+
+    $("#twowbutton").on("click", function () {
+        p.selectType('two');
+    });
+
+    $("#parkingbutton").on("click", function () {
+        p.parkingsumm() 
+    });
+
+    $("#formsubmit").on("submit", function (event) {
+        event.preventDefault();
+        p.submitform();
+    });
+
+</script>
+
+
+</body>
+</html>
